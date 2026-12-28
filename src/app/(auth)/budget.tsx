@@ -19,10 +19,10 @@ export default function Budget() {
     setDays((list) => (list.includes(d) ? list.filter((x) => x !== d) : [...list, d]));
 
   const finish = () => {
-    onboarding.budget = budget ?? "Any";
-    onboarding.days = days;
-    router.replace("/discover");
-  };
+  onboarding.budget = budget ?? "Any";
+  onboarding.days = days;
+  router.replace("/home");
+};
 
   const ready = !!budget && days.length > 0;
 

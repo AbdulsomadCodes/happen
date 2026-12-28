@@ -1,62 +1,128 @@
-export type Category = "Music" | "Tech" | "Food" | "Sports" | "Art";
+import type { ImageSource } from "expo-image";
 
-export type Event = {
+export type Category =
+  | "Music" | "Food" | "Comedy" | "Technology"
+  | "Nightlife" | "Art" | "Wellness" | "Business";
+
+export type EventItem = {
   id: string;
   title: string;
   category: Category;
-  date: string;
+  tag: string;
+  day: "Today" | "This weekend" | "Weeknight" | "Later";
+  dayNum: number;
+  month: string;
+  time: string;
   venue: string;
-  city: string;
   price: number;
-  attendees: number;
+  sellingFast?: boolean;
+  image: ImageSource;
   hostedBy: string;
   description: string;
-  color: string;
+  attendees: number;
 };
 
 // TEMPORARY: mock events until the backend is connected.
-export const events: Event[] = [
+export const events: EventItem[] = [
   {
-    id: "lagos-jazz",
-    title: "Lagos Jazz Night",
+    id: "afrobeats-roof",
+    title: "Afrobeats on the Roof",
     category: "Music",
-    date: "Sat 14 Dec · 7:00pm",
-    venue: "Terra Culture, Victoria Island",
-    city: "Lagos",
+    tag: "Afrobeats",
+    day: "This weekend",
+    dayNum: 14,
+    month: "DEC",
+    time: "Sat 20:00",
+    venue: "Victoria Island",
     price: 15000,
-    attendees: 128,
+    sellingFast: true,
+    image: require("../../assets/images/event-afrobeats.png"),
     hostedBy: "Blue Note Collective",
-    description: "An evening of live jazz with local musicians and a late-night set.",
-    color: "#6A12DA",
+    description: "An open-air Afrobeats night on a rooftop over the lagoon.",
+    attendees: 128,
   },
   {
-    id: "abuja-tech",
-    title: "Abuja Dev Meetup",
-    category: "Tech",
-    date: "Thu 19 Dec · 6:30pm",
-    venue: "Co-creation Hub, Yaba",
-    city: "Lagos",
-    price: 0,
-    attendees: 64,
-    hostedBy: "Devs Lagos",
-    description: "Talks, demos and networking for developers and designers.",
-    color: "#2563EB",
+    id: "jazz-blues",
+    title: "Jazz & Blues Night",
+    category: "Music",
+    tag: "Live bands",
+    day: "This weekend",
+    dayNum: 13,
+    month: "DEC",
+    time: "Fri 19:30",
+    venue: "Lekki Phase 1",
+    price: 12000,
+    image: require("../../assets/images/event-jazz.png"),
+    hostedBy: "Blue Note Collective",
+    description: "Live jazz and blues with local musicians and a late set.",
+    attendees: 84,
   },
   {
-    id: "lagos-food",
+    id: "highlife-sundays",
+    title: "Highlife Sundays",
+    category: "Music",
+    tag: "Afrobeats",
+    day: "This weekend",
+    dayNum: 15,
+    month: "DEC",
+    time: "Sun 17:00",
+    venue: "Surulere",
+    price: 6000,
+    image: require("../../assets/images/event-highlife.png"),
+    hostedBy: "Surulere Sounds",
+    description: "Highlife bands and street food on a Sunday afternoon.",
+    attendees: 96,
+  },
+  {
+    id: "laugh-out-lagos",
+    title: "Laugh Out Lagos",
+    category: "Comedy",
+    tag: "Stand-up",
+    day: "Weeknight",
+    dayNum: 21,
+    month: "DEC",
+    time: "Sat 19:00",
+    venue: "Lekki",
+    price: 8000,
+    image: require("../../assets/images/event-comedy.png"),
+    hostedBy: "Laugh Out",
+    description: "A night of stand-up from Lagos' best comics.",
+    attendees: 210,
+  },
+  {
+    id: "sunday-brunch",
+    title: "Sunday Jazz Brunch",
+    category: "Food",
+    tag: "Brunch",
+    day: "This weekend",
+    dayNum: 15,
+    month: "DEC",
+    time: "Sun 11:00",
+    venue: "Victoria Island",
+    price: 18000,
+    image: require("../../assets/images/event-brunch.png"),
+    hostedBy: "Eat Lagos",
+    description: "A relaxed brunch with live jazz on the terrace.",
+    attendees: 57,
+  },
+  {
+    id: "street-food",
     title: "Street Food Festival",
     category: "Food",
-    date: "Sun 21 Dec · 12:00pm",
+    tag: "Street food",
+    day: "Later",
+    dayNum: 21,
+    month: "DEC",
+    time: "Sun 12:00",
     venue: "Freedom Park, Lagos Island",
-    city: "Lagos",
     price: 5000,
-    attendees: 310,
+    image: require("../../assets/images/event-food.png"),
     hostedBy: "Eat Lagos",
     description: "Taste the best street food from across the city.",
-    color: "#EA580C",
+    attendees: 310,
   },
 ];
 
 export function formatPrice(price: number) {
-  return price === 0 ? "Free" : `₦${price.toLocaleString("en-US")}`;
+  return price === 0 ? "Free" : `From ₦${price.toLocaleString("en-US")}`;
 }
