@@ -13,6 +13,7 @@ module.exports = {
         night: "#0B0812",
         surface: "#F7F5FB",
         ink: "#13111C",
+        tabbar: "#22103F",
         muted: "#5E5A74",
         line: "#8E89A6",
         hairline: "#E3DFEE",

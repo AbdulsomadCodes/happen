@@ -4,7 +4,9 @@ import { TabBar } from "../../components/TabBar";
 export default function TabsLayout() {
   return (
     <Tabs
-      tabBar={(props) => <TabBar {...props} />}
+      tabBar={(props) => (
+        <TabBar activeName={props.state.routes[props.state.index].name} />
+      )}
       screenOptions={{ headerShown: false }}
     >
       <Tabs.Screen name="home" />

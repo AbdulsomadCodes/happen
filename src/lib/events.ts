@@ -20,6 +20,8 @@ export type EventItem = {
   hostedBy: string;
   description: string;
   attendees: number;
+  lat: number;
+  lng: number;
 };
 
 // TEMPORARY: mock events until the backend is connected.
@@ -40,6 +42,8 @@ export const events: EventItem[] = [
     hostedBy: "Blue Note Collective",
     description: "An open-air Afrobeats night on a rooftop over the lagoon.",
     attendees: 128,
+    lat: 6.4281,
+    lng: 3.4219,
   },
   {
     id: "jazz-blues",
@@ -56,6 +60,8 @@ export const events: EventItem[] = [
     hostedBy: "Blue Note Collective",
     description: "Live jazz and blues with local musicians and a late set.",
     attendees: 84,
+    lat: 6.4474,
+    lng: 3.4727,
   },
   {
     id: "highlife-sundays",
@@ -72,6 +78,8 @@ export const events: EventItem[] = [
     hostedBy: "Surulere Sounds",
     description: "Highlife bands and street food on a Sunday afternoon.",
     attendees: 96,
+    lat: 6.4995,
+    lng: 3.3555,
   },
   {
     id: "laugh-out-lagos",
@@ -88,6 +96,8 @@ export const events: EventItem[] = [
     hostedBy: "Laugh Out",
     description: "A night of stand-up from Lagos' best comics.",
     attendees: 210,
+    lat: 6.4698,
+    lng: 3.5852,
   },
   {
     id: "sunday-brunch",
@@ -104,6 +114,8 @@ export const events: EventItem[] = [
     hostedBy: "Eat Lagos",
     description: "A relaxed brunch with live jazz on the terrace.",
     attendees: 57,
+    lat: 6.4281,
+    lng: 3.4219,
   },
   {
     id: "street-food",
@@ -120,6 +132,8 @@ export const events: EventItem[] = [
     hostedBy: "Eat Lagos",
     description: "Taste the best street food from across the city.",
     attendees: 310,
+    lat: 6.4541,
+    lng: 3.3841,
   },
 ];
 

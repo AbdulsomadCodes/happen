@@ -57,7 +57,12 @@ export default function Home() {
           ))}
         </ScrollView>
 
-        <HeroEvent event={hero} onPress={() => {}} />
+        <HeroEvent
+          event={hero}
+          onPress={() =>
+            router.push({ pathname: "/collection/[id]", params: { id: "december-weekends" } })
+          }
+        />
 
         <View className="mt-8 flex-row items-center justify-between">
           <Text className="font-inter-bold text-xl text-ink">Because you like Music</Text>
@@ -68,7 +73,7 @@ export default function Home() {
 
         <View className="mt-4 gap-3">
           {forYou.map((e) => (
-            <EventCard key={e.id} event={e} onPress={() => {}} />
+            <EventCard key={e.id} event={e} />
           ))}
         </View>
       </ScrollView>

@@ -3,50 +3,38 @@ import { router, type Href } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { House, Search, Ticket, User, Users, type LucideIcon } from "lucide-react-native";
 
-// The only prop this component uses
-type TabBarProps = {
-  state: { index: number; routes: { key: string; name: string }[] };
-};
-
-const ICONS: Record<string, LucideIcon> = {
-  home: House,
-  discover: Search,
-  tickets: Ticket,
-  connect: Users,
-  profile: User,
-};
-
-const LABELS: Record<string, string> = {
-  home: "Home",
-  discover: "Explore",
-  tickets: "Tickets",
-  connect: "Connect",
-  profile: "Profile",
-};
+const TABS: { name: string; label: string; Icon: LucideIcon; href: string }[] = [
+  { name: "home", label: "Home", Icon: House, href: "/home" },
+  { name: "discover", label: "Explore", Icon: Search, href: "/discover" },
+  { name: "tickets", label: "Tickets", Icon: Ticket, href: "/tickets" },
+  { name: "connect", label: "Connect", Icon: Users, href: "/connect" },
+  { name: "profile", label: "Profile", Icon: User, href: "/profile" },
+];
 
 // TEMPORARY: unread count for the Connect tab. Replace with your messages API.
 const BADGES: Record<string, number> = { connect: 2 };
 
-export function TabBar({ state }: TabBarProps) {
+export function TabBar({ activeName }: { activeName: string }) {
   const insets = useSafeAreaInsets();
 
   return (
-    <View
-      className="absolute left-4 right-4 flex-row items-center justify-around rounded-full bg-night px-2 py-3"
-      style={{ bottom: insets.bottom + 8 }}
-    >
-      {state.routes.map((route, index) => {
-        const focused = state.index === index;
-        const Icon = ICONS[route.name];
-        const badge = BADGES[route.name];
+      <View
+  className="absolute left-4 right-4 flex-row items-center justify-around bg-tabbar px-2 py-3"
+  style={{
+    bottom: insets.bottom + 8,
+    borderRadius: 40,
+    overflow: "hidden",
+  }}
+>
+      {TABS.map(({ name, label, Icon, href }) => {
+        const focused = name === activeName;
+        const badge = BADGES[name];
 
         return (
           <Pressable
-            key={route.key}
-            onPress={() => router.navigate(`/${route.name}` as Href)}
-            className={`h-14 items-center justify-center rounded-full px-4 ${
-              focused ? "bg-lime" : ""
-            }`}
+            key={name}
+            onPress={() => router.navigate(href as Href)}
+            className={`h-14 items-center justify-center rounded-full px-4 ${focused ? "bg-lime" : ""}`}
           >
             <View>
               <Icon size={22} color={focused ? "#13111C" : "#C9C2E0"} strokeWidth={2} />
@@ -57,11 +45,9 @@ export function TabBar({ state }: TabBarProps) {
               ) : null}
             </View>
             <Text
-              className={`mt-1 font-inter-semibold text-[11px] ${
-                focused ? "text-ink" : "text-[#C9C2E0]"
-              }`}
+              className={`mt-1 font-inter-semibold text-[11px] ${focused ? "text-ink" : "text-[#C9C2E0]"}`}
             >
-              {LABELS[route.name]}
+              {label}
             </Text>
           </Pressable>
         );
