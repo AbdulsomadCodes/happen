@@ -1,8 +1,8 @@
+import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useState } from "react";
 import {
   AlertTriangle,
   Bell,
@@ -266,7 +266,7 @@ export default function EventDetails() {
               </Text>
             </View>
             <Pressable
-              onPress={() => {}}
+              onPress={() => router.push({ pathname: "/tickets/select", params: { id: event.id } })}
               className="h-14 items-center justify-center rounded-full bg-lime px-8"
             >
               <Text className="font-inter-bold text-base text-ink">Get tickets</Text>
