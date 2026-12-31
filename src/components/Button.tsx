@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { Pressable, Text } from "react-native";
 
 type Props = {
@@ -6,26 +5,28 @@ type Props = {
   onPress: () => void;
   variant?: "lime" | "outline";
   disabled?: boolean;
-  icon?: ReactNode;
 };
 
-export function Button({ title, onPress, variant = "lime", disabled = false, icon }: Props) {
-  const box = disabled
-    ? "bg-field"
-    : variant === "lime"
-    ? "bg-lime"
-    : "border-2 border-line bg-transparent";
+export function Button({ title, onPress, variant = "lime", disabled }: Props) {
+  if (variant === "outline") {
+    return (
+      <Pressable
+        onPress={onPress}
+        disabled={disabled}
+        className="h-14 items-center justify-center rounded-full border-2 border-line"
+      >
+        <Text className="font-inter-bold text-base text-ink">{title}</Text>
+      </Pressable>
+    );
+  }
 
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
-      className={`h-14 flex-row items-center justify-center gap-3 rounded-full ${box} active:opacity-80`}
+      className="h-14 items-center justify-center rounded-full bg-lime"
     >
-      {icon}
-      <Text className={`font-inter-semibold text-base ${disabled ? "text-muted" : "text-ink"}`}>
-        {title}
-      </Text>
+      <Text className="font-inter-bold text-base text-night">{title}</Text>
     </Pressable>
   );
 }
