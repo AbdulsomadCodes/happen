@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Download, MoreHorizontal, QrCode } from "lucide-react-native";
+import { Download, MoreHorizontal } from "lucide-react-native";
 import { useOrders } from "../../lib/orders";
+import { TicketHeroCard } from "../../components/TicketHeroCard";
 
 type Order = ReturnType<typeof useOrders>[number];
 type Tab = "upcoming" | "past";
@@ -15,17 +16,17 @@ export default function TicketsTab() {
   const [tab, setTab] = useState<Tab>("upcoming");
 
   // TEMPORARY: past orders need an event date to sort by. Until then, Past is empty.
-  const upcoming = tab === "upcoming" ? orders : [];
-  const [hero, ...later] = upcoming;
+  const list = tab === "upcoming" ? orders : [];
+  const [hero, ...later] = list;
 
   const openQR = (order: Order) =>
     router.push({ pathname: "/tickets/qr", params: { id: order.id } });
 
+  const openDetail = (order: Order) =>
+    router.push({ pathname: "/tickets/order/[id]", params: { id: order.id } });
+
   return (
-    <View
-      className="flex-1 bg-surface"
-      style={{ paddingTop: insets.top + 12 }}
-    >
+    <View className="flex-1 bg-surface" style={{ paddingTop: insets.top + 12 }}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{
@@ -84,81 +85,16 @@ export default function TicketsTab() {
         ) : (
           <>
             {/* Hero ticket */}
-            <View
-              className="mt-6 overflow-hidden rounded-3xl bg-night p-5"
-              style={{
-                shadowColor: "#000",
-                shadowOpacity: 0.2,
-                shadowRadius: 20,
-                elevation: 6,
-              }}
-            >
-              <View className="flex-row items-center justify-between">
-                <Text className="font-inter-semibold text-sm text-lime">
-                  Upcoming
-                </Text>
-                <View className="flex-row items-center gap-1 rounded-full bg-lime px-3 py-1.5">
-                  <Download size={14} color="#0B0812" strokeWidth={2.5} />
-                  <Text className="font-inter-bold text-xs text-ink">
-                    Offline
-                  </Text>
-                </View>
-              </View>
-
-              <Text className="mt-4 font-inter-bold text-2xl text-white">
-                {hero.title}
-              </Text>
-              <Text className="mt-1 font-inter text-sm text-[#CFC6E6]">
-                {hero.time} · {hero.venue} · {hero.quantity} × {hero.ticketName}
-              </Text>
-
-              {/* Tear line with notches */}
-              <View className="mt-5 h-6 flex-row items-center">
-                <View
-                  style={{
-                    position: "absolute",
-                    left: -20,
-                    width: 24,
-                    height: 24,
-                    borderRadius: 12,
-                    backgroundColor: "#F7F5FB",
-                  }}
-                />
-                <View
-                  className="flex-1"
-                  style={{
-                    borderTopWidth: 2,
-                    borderTopColor: "#6A12DA",
-                    borderStyle: "dashed",
-                  }}
-                />
-                <View
-                  style={{
-                    position: "absolute",
-                    right: -20,
-                    width: 24,
-                    height: 24,
-                    borderRadius: 12,
-                    backgroundColor: "#F7F5FB",
-                  }}
-                />
-              </View>
-
-              <View className="mt-4 flex-row items-center justify-between">
-                <Text className="font-inter text-sm text-[#CFC6E6]">
-                  Ticket 1 of {hero.quantity}
-                </Text>
-                <Pressable
-                  onPress={() => openQR(hero)}
-                  className="h-14 flex-row items-center gap-2 rounded-full bg-lime px-6"
-                >
-                  <QrCode size={20} color="#13111C" strokeWidth={2} />
-                  <Text className="font-inter-bold text-base text-ink">
-                    Show QR
-                  </Text>
-                </Pressable>
-              </View>
-            </View>
+            <TicketHeroCard
+              title={hero.title}
+              time={hero.time}
+              venue={hero.venue}
+              quantity={hero.quantity}
+              ticketName={hero.ticketName}
+              startsAt={(hero as { startsAt?: string }).startsAt}
+              onShowQR={() => openQR(hero)}
+              onOpenDetail={() => openDetail(hero)}
+            />
 
             {/* Later */}
             {later.length > 0 && (
@@ -170,7 +106,7 @@ export default function TicketsTab() {
                   {later.map((order) => (
                     <Pressable
                       key={order.id}
-                      onPress={() => openQR(order)}
+                      onPress={() => openDetail(order)}
                       className="flex-row items-center gap-4 rounded-3xl bg-white p-3"
                     >
                       <Image
