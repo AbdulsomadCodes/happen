@@ -6,6 +6,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Download, MoreHorizontal } from "lucide-react-native";
 import { useOrders } from "../../lib/orders";
 import { TicketHeroCard } from "../../components/TicketHeroCard";
+import { EmptyState } from "../../components/EmptyState";
+import { Ticket } from "lucide-react-native";
 
 type Order = ReturnType<typeof useOrders>[number];
 type Tab = "upcoming" | "past";
@@ -71,17 +73,21 @@ export default function TicketsTab() {
           })}
         </View>
 
-        {!hero ? (
-          <View className="mt-16 items-center">
-            <Text className="font-inter-bold text-lg text-ink">
-              {tab === "upcoming" ? "No tickets yet" : "No past tickets"}
-            </Text>
-            <Text className="mt-2 text-center font-inter text-sm text-muted">
-              {tab === "upcoming"
-                ? "Tickets you buy show up here, ready to open offline."
-                : "Events you attended will appear here."}
-            </Text>
-          </View>
+                {!hero ? (
+          <EmptyState
+            icon={(ink) => <Ticket size={28} color={ink} strokeWidth={2} />}
+            title={tab === "upcoming" ? "No tickets yet" : "No past tickets"}
+            body={
+              tab === "upcoming"
+                ? "Tickets you buy show up here and open without internet."
+                : "Events you attended will appear here."
+            }
+            primary={
+              tab === "upcoming"
+                ? { title: "Find something this weekend", onPress: () => router.push("/search") }
+                : undefined
+            }
+          />
         ) : (
           <>
             {/* Hero ticket */}

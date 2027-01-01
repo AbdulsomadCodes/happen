@@ -3,7 +3,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { ChevronRight, Eye, Heart, Moon, Sun } from "lucide-react-native";
+import { ChevronRight, Eye, Heart, Moon, Settings, Sun } from "lucide-react-native";
 import { events } from "../../lib/events";
 import { MY_INTERESTS } from "../../lib/people";
 import { toggleTheme, useIsDark } from "../../lib/theme";
@@ -43,16 +43,24 @@ export default function ProfileTab() {
         {/* Header */}
         <View className="flex-row items-center justify-between">
           <Text className="font-inter-bold text-4xl tracking-tight text-ink">Profile</Text>
-          <Pressable
-            onPress={toggleTheme}
-            className="h-12 w-12 items-center justify-center rounded-full border border-hairline bg-card"
-          >
-            {dark ? (
-              <Sun size={22} color="#F7F5FB" strokeWidth={2} />
-            ) : (
-              <Moon size={22} color="#13111C" strokeWidth={2} />
-            )}
-          </Pressable>
+          <View className="flex-row items-center gap-3">
+            <Pressable
+              onPress={toggleTheme}
+              className="h-12 w-12 items-center justify-center rounded-full border border-hairline bg-card"
+            >
+              {dark ? (
+                <Sun size={22} color="#F7F5FB" strokeWidth={2} />
+              ) : (
+                <Moon size={22} color="#13111C" strokeWidth={2} />
+              )}
+            </Pressable>
+            <Pressable
+              onPress={() => router.push("/settings")}
+              className="h-12 w-12 items-center justify-center rounded-full border border-hairline bg-card"
+            >
+              <Settings size={22} color={dark ? "#F7F5FB" : "#13111C"} strokeWidth={2} />
+            </Pressable>
+          </View>
         </View>
 
         {/* Identity */}
@@ -105,7 +113,6 @@ export default function ProfileTab() {
         {/* Saved events */}
         <View className="mt-8 flex-row items-center justify-between">
           <Text className="font-inter-bold text-xl text-ink">Saved events</Text>
-          {/* TEMPORARY: saved list page not built yet */}
           <Pressable onPress={() => router.push("/saved")}>
             <Text className="font-inter-semibold text-sm text-muted">See all</Text>
           </Pressable>

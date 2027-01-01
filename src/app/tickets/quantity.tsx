@@ -7,8 +7,9 @@ import { events, formatPrice } from "../../lib/events";
 import { checkout } from "../../lib/ticketFlow";
 import { MAX_PER_ORDER, SERVICE_FEE, ticketsFor } from "../../lib/tickets";
 import { goBack } from "../../lib/navigation";
-import { ProgressBar, StepBottomBar } from "../../components/TicketSteps";
+import { ProgressBar } from "../../components/TicketSteps";
 import { EventHeader } from "./select";
+import { CheckoutBar } from "../../components/CheckoutBar";
 
 export default function Quantity() {
   const insets = useSafeAreaInsets();
@@ -18,6 +19,16 @@ export default function Quantity() {
 
   // Keep the quantity in state so the screen re-renders when it changes
   const [qty, setQty] = useState(checkout.quantity);
+  const [checking, setChecking] = useState(false);
+
+  const onContinue = () => {
+    setChecking(true);
+    // TEMPORARY: replace with your availability check. Then navigate on success.
+    setTimeout(() => {
+      setChecking(false);
+      router.push("/tickets/review");
+    }, 1500);
+  };
 
   const set = (n: number) => {
     const v = Math.min(Math.max(n, 1), MAX_PER_ORDER);
@@ -43,7 +54,7 @@ export default function Quantity() {
         <View className="flex-row items-center justify-between">
           <Pressable
             onPress={() => goBack("/tickets/select")}
-            className="h-12 w-12 items-center justify-center rounded-full border-2 border-hairline bg-white"
+            className="h-12 w-12 items-center justify-center rounded-full border-2 border-hairline bg-card"
           >
             <ChevronLeft size={22} color="#13111C" strokeWidth={2} />
           </Pressable>
@@ -63,7 +74,7 @@ export default function Quantity() {
           <Pressable
             onPress={() => set(qty - 1)}
             disabled={qty <= 1}
-            className="h-16 w-16 items-center justify-center rounded-full bg-white"
+            className="h-16 w-16 items-center justify-center rounded-full bg-card"
           >
             <Minus size={22} color={qty <= 1 ? "#8E89A6" : "#13111C"} strokeWidth={2} />
           </Pressable>
@@ -71,7 +82,7 @@ export default function Quantity() {
           <Pressable
             onPress={() => set(qty + 1)}
             disabled={qty >= MAX_PER_ORDER}
-            className="h-16 w-16 items-center justify-center rounded-full bg-white"
+            className="h-16 w-16 items-center justify-center rounded-full bg-card"
           >
             <Plus size={22} color={qty >= MAX_PER_ORDER ? "#8E89A6" : "#13111C"} strokeWidth={2} />
           </Pressable>
@@ -88,12 +99,11 @@ export default function Quantity() {
         </View>
       </ScrollView>
 
-      <StepBottomBar
-        bottom={insets.bottom}
-        price={money(total)}
-        sub={`${qty} ticket${qty === 1 ? "" : "s"} · fees included`}
-        cta="Review order"
-        onPress={() => router.push("/tickets/review")}
+      <CheckoutBar
+        total={money(total)}
+        tickets={qty}
+        checking={checking}
+        onContinue={onContinue}
       />
     </View>
   );

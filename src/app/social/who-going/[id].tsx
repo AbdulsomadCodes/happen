@@ -4,6 +4,11 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ChevronLeft, Clock, Eye, Users } from "lucide-react-native";
 import { EVENT_INFO, PEOPLE } from "../../../lib/people";
+import { SubScreen } from "../../../components/SubScreen";
+import { EmptyState } from "../../../components/EmptyState";
+import { Button } from "../../../components/Button";
+
+
 
 export default function WhoIsGoing() {
   const insets = useSafeAreaInsets();
@@ -52,6 +57,39 @@ export default function WhoIsGoing() {
       )}
     </View>
   );
+
+    // TEMPORARY: set to true to preview the empty state
+  const FORCE_EMPTY = false;
+  const visibleCount = connections.length + others.length + pending.length;
+
+  if (visibleCount === 0 || FORCE_EMPTY) {
+    return (
+      <SubScreen
+        title="Who’s going"
+        footer={
+          <>
+            <Button
+              title="Show me on this event"
+              onPress={() => router.push({ pathname: "/social/visibility/[id]", params: { id: id ?? "afro" } })}
+            />
+            <View className="mt-3">
+              <Button
+                title="Invite friends"
+                variant="outline"
+                onPress={() => router.push({ pathname: "/share/[id]", params: { id: id ?? "afro" } })}
+              />
+            </View>
+          </>
+        }
+      >
+        <EmptyState
+          icon={() => <Users size={28} color="#13111C" strokeWidth={2} />}
+          title="No one’s visible yet"
+          body="Showing who’s going is everyone’s own choice. Be the first, or bring a friend."
+        />
+      </SubScreen>
+    );
+  }
 
   return (
     <View className="flex-1 bg-surface" style={{ paddingTop: insets.top + 8 }}>

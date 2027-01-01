@@ -6,6 +6,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Bell, ChevronLeft, Heart, Share, Check } from "lucide-react-native";
 import { events } from "../lib/events";
 import { getPerson } from "../lib/people";
+import { SubScreen } from "../components/SubScreen";
+import { EmptyState } from "../components/EmptyState";
+import { Button } from "../components/Button";
+
 
 type Tab = "upcoming" | "soon" | "past";
 
@@ -49,6 +53,20 @@ export default function SavedEvents() {
 
   const clearPast = () => setItems((list) => list.filter((s) => s.tab !== "past"));
 
+    if (items.length === 0) {
+    return (
+      <SubScreen
+        title="Saved events"
+        footer={<Button title="Explore events" onPress={() => router.push("/search")} />}
+      >
+        <EmptyState
+          icon={() => <Heart size={28} color="#13111C" strokeWidth={2} />}
+          title="Save events to plan later"
+          body="Tap the heart on any event. Share your saved list to plan with friends."
+        />
+      </SubScreen>
+    );
+  }
   return (
     <View className="flex-1 bg-surface" style={{ paddingTop: insets.top + 8 }}>
       {/* Header */}
