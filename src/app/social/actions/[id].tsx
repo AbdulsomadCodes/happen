@@ -1,9 +1,9 @@
 import { Pressable, Text, View } from "react-native";
+import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ban, ChevronRight, Flag, X } from "lucide-react-native";
 import { getPerson } from "../../../lib/people";
-import { Image } from "expo-image";
 
 const RED = "#C62828";
 
@@ -21,7 +21,7 @@ export default function PersonActions() {
         style={{ backgroundColor: "rgba(11, 8, 18, 0.45)" }}
       />
 
-      <View className="rounded-t-[32px] bg-white px-6 pt-3" style={{ paddingBottom: insets.bottom + 16 }}>
+      <View className="rounded-t-[32px] bg-card px-6 pt-3" style={{ paddingBottom: insets.bottom + 16 }}>
         <View className="mb-4 h-1 w-12 self-center rounded-full bg-line" />
 
         <View className="flex-row items-center justify-between">
@@ -51,7 +51,7 @@ export default function PersonActions() {
         </Pressable>
 
         <Pressable
-          onPress={close} // TEMPORARY: wire to your block API
+          onPress={() => router.replace({ pathname: "/social/block/[id]", params: { id: id ?? "" } })}
           className="flex-row items-center gap-4 py-4"
         >
           <Ban size={22} color={RED} strokeWidth={2} />

@@ -11,6 +11,11 @@ export default function SocialLayout() {
         name="visibility/[id]"
         options={{ presentation: "transparentModal", animation: "fade" }}
       />
+
+      <Stack.Screen
+       name="block/[id]"
+       options={{ presentation: "transparentModal", animation: "fade" }}
+/>
     </Stack>
   );
 }
